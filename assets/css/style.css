@@ -1,0 +1,598 @@
+/* styles.css */
+:root {
+  --bg: #0E141C;
+  --accent: #314B68;
+  --text: #E2E8F0;
+  --muted: #94A3B8;
+  --border: #1E293B;
+  --radius: 12px;
+  --container: 1200px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+.container {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+/* Header */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(14,20,28,.9);
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(8px);
+}
+header .nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 70px;
+}
+.brand { display:flex; align-items:center; gap:8px; text-decoration:none; color:var(--text); font-weight:600; }
+.brand-logo { font-size: 1.5rem; }
+nav ul { display:flex; gap:1.25rem; list-style:none; align-items:center; }
+nav a { text-decoration:none; color:var(--text); font-weight:500; font-size:0.95rem; }
+nav a:hover { color: var(--accent); }
+/* Botón marca superior */
+.brand {
+  background: red;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-weight: 800;
+  color: #fff !important;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  animation: pulseRed 2s infinite;
+}
+
+.brand:hover {
+  background: #ff0000;
+  transform: scale(1.08);
+}
+
+/* Efecto pulso */
+@keyframes pulseRed {
+  0% { box-shadow: 0 0 0 0 rgba(255,0,0,0.7); }
+  70% { box-shadow: 0 0 0 20px rgba(255,0,0,0); }
+  100% { box-shadow: 0 0 0 0 rgba(255,0,0,0); }
+}
+
+
+/* Botones */
+.btn {
+  display:inline-block; padding:10px 20px; border-radius:var(--radius);
+  font-weight:600; text-decoration:none; transition:.25s ease;
+}
+.btn-primary {
+  background: var(--accent);
+  color: #fff;
+}
+.btn-primary:hover { background:#3d5c84; }
+.btn-ghost {
+  background: transparent; border:1px solid var(--accent); color: var(--accent);
+}
+.btn-ghost:hover { background:rgba(49,75,104,.12); }
+
+/* Hero */
+.hero { padding: 5rem 0 4rem; }
+.hero-grid { display:grid; gap:3rem; grid-template-columns:1fr; }
+.eyebrow { text-transform: uppercase; font-size:.8rem; letter-spacing:.08em; color:var(--muted); margin-bottom:10px; }
+.hero h1 { font-size:2.4rem; font-weight:800; line-height:1.2; margin-bottom:1rem; font-family:'Playfair Display', serif; }
+.lead { font-size:1.1rem; color:var(--muted); margin-bottom:1.5rem; }
+.hero-cta { display:flex; gap:1rem; margin-bottom:1.5rem; }
+.badges { display:flex; flex-wrap:wrap; gap:0.5rem; }
+.badge { padding:6px 12px; border-radius:999px; background:rgba(49,75,104,.18); border:1px solid var(--border); font-size:.8rem; }
+.hero-card {
+  background: rgba(255,255,255,.02);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+}
+.hero-card img { width:100%; border-radius: var(--radius); margin-bottom:1rem; }
+
+/* Secciones */
+section { padding: 5rem 0; border-bottom: 1px solid var(--border); }
+.section-title { font-size:2rem; font-weight:700; margin-bottom:1rem; font-family:'Playfair Display', serif; }
+.section-sub { color: var(--muted); margin-bottom:2rem; }
+
+/* Beneficios */
+.benefits { display:grid; gap:1.5rem; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); }
+.card { background:rgba(255,255,255,.02); border:1px solid var(--border); padding:1.25rem; border-radius:var(--radius); }
+.card h3 { font-size:1.1rem; margin-bottom:.5rem; }
+.check { color: var(--accent); margin-right:.5rem; }
+
+/* Programa */
+.curriculum { display:grid; gap:1rem; }
+.curr-item { background:rgba(255,255,255,.02); border:1px solid var(--border); border-radius:var(--radius); padding:1rem 1.25rem; }
+.curr-item summary { cursor:pointer; font-weight:600; color:var(--accent); margin-bottom:.5rem; }
+.curr-list { padding-left:1.25rem; color:var(--muted); }
+/* Sección de Retos */
+#retos {
+  background: #314B68;
+  color: #000;
+  text-align: center;
+  padding: 5rem 2rem;
+}
+
+#retos .section-title {
+  font-size: 2.2rem;
+  font-weight: 800;
+  margin-bottom: 2rem;
+  text-transform: uppercase;
+}
+
+.retos-grid {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 3rem;
+}
+
+.retos-grid img {
+  width: 160px;
+  border-radius: 6px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+  transition: transform 0.3s ease;
+}
+
+.retos-grid img:hover {
+  transform: translateY(-8px);
+}
+
+.retos-descripcion {
+  display: grid;
+  gap: 2rem;
+  grid-template-columns: 1fr;
+  text-align: left;
+  background: #0E141C;
+  color: #fff;
+  padding: 2rem;
+  border-radius: var(--radius);
+}
+
+.retos-descripcion p {
+  margin-bottom: 1rem;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.retos-descripcion strong {
+  color: orange;
+}
+
+@media(min-width:768px) {
+  .retos-descripcion {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+
+/* Testimonios */
+.testimonials { display:grid; gap:2rem; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); }
+.quote { background:rgba(255,255,255,.02); border:1px solid var(--border); border-radius:var(--radius); padding:1.25rem; }
+.quote p { margin-bottom:1rem; font-style:italic; }
+.quote p:before {
+  content: open-quote;
+}
+.quote p:after {
+  content: close-quote;
+}
+
+/* Bordes naranja en todos los cuadros */
+.card,
+.benefit-card,
+.pay-card,
+.hero-card,
+.quote,
+.curr-item {
+  border: 1.5px solid orange !important;
+}
+
+/* Si quieres que los price-card sigan igual, puedes dejarlo así: */
+.price-card {
+  border: 1.5px solid orange !important;
+  transition: all 0.3s ease;
+}
+
+/* Hover con brillo */
+.price-card:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 0 20px rgba(255,165,0,0.7);
+}
+
+/* Cinta recomendada */
+.price-card .ribbon {
+  position: absolute;
+  top: -10px;
+  right: -10px;
+  background: orange;
+  color: #000;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 6px 12px;
+  border-radius: 6px;
+}
+
+
+/* Vibración */
+@keyframes vibrar {
+  0% { transform: translateY(-8px) translateX(0); }
+  25% { transform: translateY(-8px) translateX(-3px); }
+  50% { transform: translateY(-8px) translateX(3px); }
+  75% { transform: translateY(-8px) translateX(-2px); }
+  100% { transform: translateY(-8px) translateX(0); }
+}
+
+.avatar { display:flex; align-items:center; gap:.75rem; }
+.avatar img { width:48px; height:48px; border-radius:50%; object-fit:cover; }
+.avatar strong { display:block; }
+.avatar small { color:var(--muted); font-size:.8rem; }
+
+/* Precios */
+.pricing { display:grid; gap:2rem; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); }
+.price-card { background:rgba(255,255,255,.02); border:1px solid var(--border); border-radius:var(--radius); padding:1.5rem; text-align:center; position:relative; }
+.price-card.featured { border-color: var(--accent); }
+.ribbon { position:absolute; top:-10px; right:-10px; background:var(--accent); color:#fff; font-size:.75rem; padding:4px 10px; border-radius:var(--radius); }
+.price { font-size:2rem; font-weight:800; margin:1rem 0 .25rem; }
+.per { color:var(--muted); margin-bottom:1rem; }
+.price-list { text-align:left; margin:1rem 0 1.5rem; list-style:none; padding-left:0; }
+.price-list li { margin-bottom:.5rem; }
+
+/* FAQ */
+.faq { display:grid; gap:1rem; }
+.faq details { background:rgba(255,255,255,.02); border:1px solid var(--border); border-radius:var(--radius); padding:1rem 1.25rem; }
+.faq summary { cursor:pointer; font-weight:600; color:var(--accent); }
+.faq p { margin-top:.5rem; color:var(--muted); }
+
+/* Footer */
+footer { padding:2rem 0; text-align:center; color:var(--muted); font-size:.9rem; }
+
+/* CTA inferior */
+.bottom-cta { position:fixed; bottom:0; left:0; right:0; background:rgba(14,20,28,.95); border-top:1px solid var(--border); padding:.75rem 1rem; display:none; }
+.bottom-cta .inner { display:flex; justify-content:space-between; align-items:center; max-width:var(--container); margin:0 auto; }
+
+/* Responsive */
+@media(min-width:768px){
+  .hero-grid { grid-template-columns: 1fr 1fr; align-items:center; }
+  .hero h1 { font-size:3rem; }
+}
+@media(max-width:768px){
+  nav ul { display:none; }
+  .bottom-cta { display:block; }
+}
+/* Franja animada tipo ticker */
+.ticker {
+  background: #314B68; /* color acento que me pasaste */
+  overflow: hidden;
+  white-space: nowrap;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.ticker-inner {
+  display: inline-block;
+  padding: 10px 0;
+  animation: ticker 20s linear infinite;
+}
+
+.ticker span {
+  color: #fff;
+  font-weight: 600;
+  font-size: 1rem;
+  padding-right: 2rem;
+}
+
+@keyframes ticker {
+  from { transform: translateX(100%); }
+  to { transform: translateX(-100%); }
+}
+/* Sección de beneficios estilo acceso */
+.acceso {
+  background: #0E141C;
+  padding: 5rem 2rem;
+  text-align: center;
+}
+
+.acceso .section-title {
+  color: orange;
+  font-size: 2rem;
+  font-weight: 800;
+  margin-bottom: 3rem;
+}
+
+.benefits-grid {
+  display: grid;
+  gap: 2rem;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+
+.benefit-card {
+  border: 1px solid rgba(255,255,255,0.2);
+  padding: 2rem 1.5rem;
+  border-radius: var(--radius);
+  background: rgba(255,255,255,0.02);
+  transition: all 0.3s ease;
+}
+
+.benefit-card:hover {
+  transform: translateY(-8px);
+  border-color: orange;
+  box-shadow: 0 0 20px rgba(255,165,0,0.6);
+}
+
+.benefit-card .icon {
+  font-size: 2.5rem;
+  color: orange;
+  margin-bottom: 1rem;
+}
+
+.benefit-card h3 {
+  color: orange;
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+}
+
+.benefit-card p {
+  color: #ddd;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+/* Resaltado especial para "EN ESTA ACADEMIA APRENDERÁS:" */
+#aprenderas.section-title {
+  display: inline-block;
+  background: orange;
+  color: #000;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+/* Animación botón */
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(255, 204, 0, 0.7); }
+  70% { box-shadow: 0 0 0 20px rgba(255, 204, 0, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(255, 204, 0, 0); }
+}
+
+/* Promo Banner (inspirado en Paco Benítez) */
+.promo-banner {
+  position: relative;
+  width: 100%;
+  min-height: 70vh;
+  background: url("/assets/img/banner-speaker.png") center/cover no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #fff;
+  padding: 4rem 2rem;
+}
+
+.promo-banner::after {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0, 0, 0, 0.45); /* oscurece para resaltar el texto */
+}
+
+.promo-content {
+  position: relative;
+  z-index: 1;
+  max-width: 800px;
+}
+
+.promo-content h2 {
+  font-size: 2.5rem;
+  font-weight: 800;
+  margin-bottom: 1rem;
+  font-family: 'Playfair Display', serif;
+}
+
+.promo-content p {
+  font-size: 1.2rem;
+  margin-bottom: 2rem;
+  color: #e2e8f0;
+}
+
+.promo-btn {
+  display: inline-block;
+  padding: 14px 28px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  border-radius: 50px;
+  background: #ffcc00;
+  color: #000;
+  text-decoration: none;
+  transition: all 0.3s ease-in-out;
+  animation: pulse 2s infinite;
+}
+
+.promo-btn:hover {
+  background: #ffdd33;
+  transform: scale(1.08);
+}
+
+/* Animación botón */
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(255, 204, 0, 0.7); }
+  70% { box-shadow: 0 0 0 20px rgba(209, 182, 73, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(255, 204, 0, 0); }
+}
+/* Sección ¿Quién soy yo? */
+.quien-soy {
+  position: relative;
+  background: url("assets/img/bg-quien-soy.jpg") center/cover no-repeat;
+  color: #fff;
+  padding: 5rem 2rem;
+}
+
+.quien-soy .overlay {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.6);
+  z-index: 0;
+}
+
+.quien-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 2rem;
+  grid-template-columns: 1fr;
+  align-items: center;
+}
+
+.quien-texto h2 {
+  font-size: 2rem;
+  font-weight: 800;
+  color: #3d5c84;
+  margin-bottom: 1.5rem;
+}
+
+.quien-texto p {
+  margin-bottom: 1rem;
+  line-height: 1.6;
+  font-size: 1rem;
+}
+
+.quien-texto strong {
+  color: #ff6a06;
+}
+
+.btn-top {
+  display: inline-block;
+  background: #ff6600;
+  color: #fdfdfd;
+  font-weight: 700;
+  text-decoration: none;
+  padding: 12px 24px;
+  border-radius: 6px;
+  margin-bottom: 1.5rem;
+  transition: all 0.3s ease;
+  animation: pulse 2s infinite;
+}
+
+.btn-top:hover {
+  background: #e66510;
+  transform: scale(1.05);
+}
+
+.quien-imagen img {
+  width: 100%;
+  border-radius: 10px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+}
+
+/* Animación botón */
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(221, 108, 16, 0.89); }
+  70% { box-shadow: 0 0 0 20px rgba(255,0,0,0); }
+  100% { box-shadow: 0 0 0 0 rgba(255,0,0,0); }
+}
+
+@media(min-width: 768px){
+  .quien-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .quien-texto h2 {
+    font-size: 2.5rem;
+  }
+}
+
+/* Sección de Métodos de Pago */
+.payment-section h1 {
+  font-size: 2.2rem;
+  margin-bottom: 1rem;
+  font-family: 'Playfair Display', serif;
+}
+
+.payment-section p {
+  color: var(--muted);
+  margin-bottom: 2rem;
+}
+
+.payment-methods {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  margin-bottom: 2.5rem;
+}
+
+.pay-card {
+  background: rgba(255,255,255,.02);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  text-align: left;
+}
+
+.naranja {
+  color: orange !important;
+}
+
+/* Botones principales naranja */
+.btn-primary,
+.promo-btn,
+.btn-top {
+  background: orange !important;
+  color: #fff !important;
+  border: none;
+}
+
+.btn-primary:hover,
+.promo-btn:hover,
+.btn-top:hover {
+  background: #ff9800 !important;
+  color: #fff !important;
+  transform: scale(1.05);
+}
+
+/* El botón de marca sigue rojo por su clase .brand */
+.brand {
+  background: red;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-weight: 800;
+  color: #fff !important;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  animation: pulseRed 2s infinite;
+}
+
+.brand:hover {
+  background: #ff0000;
+  transform: scale(1.08);
+}
+
+/* Efecto pulso */
+@keyframes pulseRed {
+  0% { box-shadow: 0 0 0 0 rgba(255,0,0,0.7); }
+  70% { box-shadow: 0 0 0 20px rgba(255,0,0,0); }
+  100% { box-shadow: 0 0 0 0 rgba(255,0,0,0); }
+}
+
+.logo-sobre-imagen {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  max-width: 90px;
+  z-index: 2;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  padding: 4px;
+}
